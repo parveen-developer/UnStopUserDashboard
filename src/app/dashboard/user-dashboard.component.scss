@@ -1,0 +1,126 @@
+.dashboard {
+  padding: 24px;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    color: #1c4980;
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+/* Layout */
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+
+  h3 {
+    margin: 0 0 16px;
+    color: #383838;
+    font-size: 18px;
+  }
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    font-size: 13px;
+    color: #666;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  }
+
+  td {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #333;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 40px 0;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Role badge */
+.role {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+
+  &.admin {
+    background: #1c4980;
+  }
+
+  &.editor {
+    background: #383838;
+  }
+
+  &.viewer {
+    background: #9e9e9e;
+  }
+}
+
+/* Buttons */
+.btn-primary {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #1c4980;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Chart */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+canvas {
+  max-width: 260px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}

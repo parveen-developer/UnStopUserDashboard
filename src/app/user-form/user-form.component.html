@@ -1,0 +1,57 @@
+<div class="backdrop">
+  <div class="modal-card">
+    <h2>Add New User</h2>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label>Name</label>
+        <input
+          formControlName="name"
+          placeholder="Enter full name"
+        />
+        <small *ngIf="form.get('name')?.touched && form.get('name')?.invalid">
+          Name is required
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Enter email address"
+        />
+        <small *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Enter a valid email
+        </small>
+      </div>
+
+      <div class="field">
+        <label>Role</label>
+        <select formControlName="role">
+          <option value="">Select role</option>
+          <option>Admin</option>
+          <option>Editor</option>
+          <option>Viewer</option>
+        </select>
+        <small *ngIf="form.get('role')?.touched && form.get('role')?.invalid">
+          Role is required
+        </small>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" (click)="dialogRef.close()">
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="form.invalid"
+        >
+          Save User
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
